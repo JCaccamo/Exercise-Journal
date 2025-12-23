@@ -21,6 +21,9 @@ export default function AuthNav() {
               <li>
                 <Link href="/journal" className="text-white hover:text-gray-300 font-semibold">Journal</Link>
               </li>
+              <li>
+                <Link href="/account" className="text-white hover:text-gray-300 font-semibold">Account</Link>
+              </li>
             </>
           )}
           <li>
