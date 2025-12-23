@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import NavBar from "../../components/NavBar";
+import AuthNav from "../../components/AuthNav";
 
 export default function SignupPage() {
   const [email, setEmail] = React.useState("");
@@ -33,7 +33,7 @@ export default function SignupPage() {
 
   return (
     <>
-      <NavBar />
+      <AuthNav />
       <main className="container mx-auto p-4">
         <h1 className="text-2xl font-bold mb-4">Sign Up</h1>
         <form className="max-w-md mx-auto bg-white p-6 rounded shadow" onSubmit={handleSubmit}>
