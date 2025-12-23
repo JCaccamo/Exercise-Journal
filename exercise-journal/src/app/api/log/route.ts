@@ -12,9 +12,17 @@ export async function POST(req: Request) {
   const data = await req.json();
   try {
     // Create workout and nested exercises/sets
+    // Fix: convert date string to local midnight
+    let workoutDate;
+    if (typeof data.date === "string" && data.date.length === 10) {
+      const [year, month, day] = data.date.split("-").map(Number);
+      workoutDate = new Date(year, month - 1, day, 0, 0, 0, 0); // local midnight
+    } else {
+      workoutDate = new Date(data.date);
+    }
     const workout = await prisma.workout.create({
       data: {
-        date: new Date(data.date),
+        date: workoutDate,
         user: { connect: { email: session.user.email } },
         exercises: {
           create: data.exercises.map((ex: any) => ({
