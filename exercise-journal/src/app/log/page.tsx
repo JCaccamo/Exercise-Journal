@@ -4,6 +4,8 @@ import AuthNav from "../../components/AuthNav";
 import { useSession } from "next-auth/react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import TemplateSelector from "../../components/TemplateSelector";
+import TemplateEditForm from "../../components/TemplateEditForm";
 
 type SetType = { reps: number; weight: number };
 type ExerciseType = { name: string; sets: SetType[] };
@@ -11,7 +13,7 @@ type ExerciseType = { name: string; sets: SetType[] };
 export default function LogExercisePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
-  useEffect(() => {
+  React.useEffect(() => {
     if (status === "unauthenticated") {
       router.push("/");
     }
@@ -24,6 +26,7 @@ export default function LogExercisePage() {
   const [loading, setLoading] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [editingTemplate, setEditingTemplate] = React.useState<any | null>(null);
 
   const addExercise = () => {
     setExercises([...exercises, { name: "", sets: [{ reps: 0, weight: 0 }] }]);
@@ -94,6 +97,31 @@ export default function LogExercisePage() {
       <main className="container mx-auto p-4">
         <h1 className="text-2xl font-bold mb-4">Log Workout</h1>
         <p>Here you can log a new workout entry.</p>
+        <TemplateSelector
+          onSelect={tpl => {
+            if (!tpl) {
+              setExercises([]);
+              return;
+            }
+            // Fill exercises from template
+            setExercises(
+              tpl.exercises.map((ex: any) => {
+                const setsCount = Number(ex.sets) > 0 ? Number(ex.sets) : 1;
+                return {
+                  name: ex.name,
+                  sets: Array.from({ length: setsCount }, () => ({
+                    reps: ex.reps,
+                    weight: ex.weight,
+                  })),
+                };
+              })
+            );
+          }}
+          onEdit={tpl => setEditingTemplate(tpl)}
+        />
+        {editingTemplate && (
+          <TemplateEditForm template={editingTemplate} onCancel={() => setEditingTemplate(null)} />
+        )}
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label className="block font-semibold">Workout Date</label>
@@ -134,7 +162,7 @@ export default function LogExercisePage() {
                             min={0}
                             placeholder="Reps"
                             className="border p-1 rounded w-20"
-                            value={set.reps === 0 ? "" : set.reps}
+                            value={set.reps == null || set.reps === 0 ? "" : set.reps}
                             onChange={e => updateSet(exIdx, setIdx, "reps", Number(e.target.value))}
                             required
                           />
@@ -144,7 +172,7 @@ export default function LogExercisePage() {
                             step={0.1}
                             placeholder="Weight"
                             className="border p-1 rounded w-24"
-                            value={set.weight === 0 ? "" : set.weight}
+                            value={set.weight == null || set.weight === 0 ? "" : set.weight}
                             onChange={e => updateSet(exIdx, setIdx, "weight", Number(e.target.value))}
                             required
                           />
@@ -154,9 +182,11 @@ export default function LogExercisePage() {
                         </div>
                       </div>
                     ))}
-                    <button type="button" className="text-blue-500 mt-1" onClick={() => addSet(exIdx)}>
-                      Add Set
-                    </button>
+                    <div>
+                      <button type="button" className="text-blue-500 mt-1" onClick={() => addSet(exIdx)}>
+                        Add Set
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}

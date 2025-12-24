@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "TemplateExercise" ALTER COLUMN "sets" DROP NOT NULL,
+ALTER COLUMN "reps" DROP NOT NULL,
+ALTER COLUMN "weight" DROP NOT NULL;
