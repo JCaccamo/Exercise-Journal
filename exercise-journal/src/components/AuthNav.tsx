@@ -44,7 +44,7 @@ export default function AuthNav() {
               </Link>
             </>
           ) : (
-            <button onClick={() => signOut()} className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 font-semibold">Log Out</button>
+            <button onClick={() => signOut({ callbackUrl: "/" })} className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 font-semibold">Log Out</button>
           )}
         </div>
       </div>
