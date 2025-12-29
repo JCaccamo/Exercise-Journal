@@ -1,10 +1,12 @@
 "use client";
 import React from "react";
+import { useTheme } from "../app/ThemeProvider";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 
 export default function AuthNav() {
   const { data: session, status } = useSession();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <nav className="bg-gray-800 p-4 mb-6">
@@ -33,7 +35,14 @@ export default function AuthNav() {
             <Link href="/about" className="text-white hover:text-gray-300 font-semibold">About</Link>
           </li>
         </ul>
-        <div className="flex space-x-2">
+        <div className="flex space-x-2 items-center">
+          <button
+            onClick={toggleTheme}
+            className="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-600 font-semibold"
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
+          </button>
           {!session ? (
             <>
               <Link href="/signup">

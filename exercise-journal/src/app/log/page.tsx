@@ -13,6 +13,13 @@ type ExerciseType = { name: string; sets: SetType[] };
 export default function LogExercisePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const [date, setDate] = React.useState<string>("");
+  const [exercises, setExercises] = React.useState<ExerciseType[]>([]);
+  const [loading, setLoading] = React.useState(false);
+  const [success, setSuccess] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const [editingTemplate, setEditingTemplate] = React.useState<any | null>(null);
+
   React.useEffect(() => {
     if (status === "unauthenticated") {
       router.push("/");
@@ -20,13 +27,6 @@ export default function LogExercisePage() {
   }, [status, router]);
   if (status === "loading") return <div>Loading...</div>;
   if (!session) return null;
-
-  const [date, setDate] = React.useState<string>("");
-  const [exercises, setExercises] = React.useState<ExerciseType[]>([]);
-  const [loading, setLoading] = React.useState(false);
-  const [success, setSuccess] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
-  const [editingTemplate, setEditingTemplate] = React.useState<any | null>(null);
 
   const addExercise = () => {
     setExercises([...exercises, { name: "", sets: [{ reps: 0, weight: 0 }] }]);

@@ -56,7 +56,7 @@ export default function JournalPage() {
                 return (
                   <div
                     key={workout.id}
-                    className={`border border-white rounded p-4 bg-black text-white mb-4 transition-all duration-200 cursor-pointer ${isExpanded ? 'shadow-lg' : 'hover:shadow-md'} max-w-xl`}
+                    className={`rounded p-4 bg-white text-black mb-4 transition-all duration-200 cursor-pointer shadow-md ${isExpanded ? 'shadow-lg' : 'hover:shadow-lg'} max-w-xl`}
                     onClick={() => setExpandedWorkoutId(isExpanded ? null : workout.id)}
                   >
                     <div className="flex justify-between items-center mb-2">
@@ -129,7 +129,7 @@ export default function JournalPage() {
                         ))}
                         {editingWorkoutId === workout.id && editFormData && (
                                   <form
-                                    className="mt-4 p-4 border border-white rounded bg-black text-white"
+                                    className="mt-4 p-4 rounded bg-white text-black shadow-md"
                                     onClick={e => e.stopPropagation()}
                                     onSubmit={async e => {
                                       e.preventDefault();
