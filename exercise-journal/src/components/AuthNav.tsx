@@ -9,7 +9,7 @@ export default function AuthNav() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <nav className="px-8 py-4 mb-6" style={{ background: 'var(--primary)' }}>
+    <nav className="px-8 py-4 mb-6 sticky top-0 z-50" style={{ background: 'var(--primary)', boxShadow: '0 2px 8px 0 rgba(0,0,0,0.08)' }}>
       <div className="flex justify-between items-center">
         <ul className="flex space-x-8">
           <li>

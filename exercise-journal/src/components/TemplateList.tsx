@@ -53,7 +53,7 @@ export default function TemplateList() {
           <li
             key={tpl.id}
             className="rounded p-3 shadow"
-            style={{ background: 'var(--card)', color: 'var(--foreground)' }}
+            style={{ background: 'var(--card)', color: 'var(--foreground)', border: '1px solid var(--border)' }}
           >
             {editingId === tpl.id ? (
               <TemplateEditForm template={tpl} onCancel={() => setEditingId(null)} />

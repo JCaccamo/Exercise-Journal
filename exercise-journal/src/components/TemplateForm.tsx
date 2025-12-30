@@ -52,7 +52,7 @@ export default function TemplateForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 p-4 rounded shadow" style={{ background: 'var(--card)', color: 'var(--foreground)' }}>
+    <form onSubmit={handleSubmit} className="space-y-4 p-4 rounded shadow" style={{ background: 'var(--card)', color: 'var(--foreground)', border: '1px solid var(--border)' }}>
       <div>
         <label className="block font-medium">Template Name</label>
         <input
@@ -107,10 +107,10 @@ export default function TemplateForm() {
             )}
           </div>
         ))}
-        <button type="button" onClick={addExercise} className="text-white mt-2 px-3 py-1 rounded" style={{ background: 'var(--primary)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}>+ Add Exercise</button>
+        <button type="button" onClick={addExercise} className="text-white mt-2 px-3 py-1 rounded" style={{ background: 'var(--primary)', minWidth: '140px' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}>+ Add Exercise</button>
       </div>
       {error && <div style={{ color: 'var(--danger)' }}>{error}</div>}
-      <button type="submit" className="text-white px-4 py-2 rounded font-semibold" style={{ background: 'var(--primary)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')} disabled={loading}>
+      <button type="submit" className="text-white px-4 py-2 rounded font-semibold" style={{ background: 'var(--primary)', minWidth: '140px' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')} disabled={loading}>
         {loading ? 'Saving...' : 'Save Template'}
       </button>
     </form>

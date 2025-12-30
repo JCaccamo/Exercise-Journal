@@ -91,7 +91,7 @@ export default function AccountPage() {
         <form
           onSubmit={handleUpdate}
           className="space-y-4 p-4 rounded shadow"
-          style={{ background: 'var(--card)', color: 'var(--foreground)' }}
+          style={{ background: 'var(--card)', color: 'var(--foreground)', border: '1px solid var(--border)' }}
         >
           <div>
             <label className="block mb-1 font-medium">Email</label>

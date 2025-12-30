@@ -143,7 +143,7 @@ export default function LogExercisePage() {
               style={{ color: 'var(--foreground)' }}
             >
               {exercises.map((exercise, exIdx) => (
-                <div key={exIdx} className="p-4 rounded shadow flex flex-col" style={{ background: 'var(--card)' }}>
+                <div key={exIdx} className="mb-4 p-4 rounded shadow flex flex-col" style={{ background: 'var(--card)', border: '1px solid var(--border)' }}>
                   <div className="flex items-center mb-2">
                     <input
                       type="text"
@@ -200,12 +200,12 @@ export default function LogExercisePage() {
                 </div>
               ))}
             </div>
-            <button type="button" className="text-white mt-2 px-3 py-1 rounded" style={{ background: 'var(--primary)', marginTop: '1rem' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')} onClick={addExercise}>+ Add Exercise</button>
+            <button type="button" className="text-white px-3 py-1 rounded" style={{ background: 'var(--primary)', marginTop: '1rem', minWidth: '140px' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')} onClick={addExercise}>+ Add Exercise</button>
           </div>
           <button
             type="submit"
             className="text-white px-4 py-2 rounded font-semibold"
-            style={{ background: 'var(--primary)' }}
+            style={{ background: 'var(--primary)', minWidth: '140px' }}
             onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
             onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
             disabled={loading}

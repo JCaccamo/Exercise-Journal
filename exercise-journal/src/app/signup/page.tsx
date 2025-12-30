@@ -36,7 +36,7 @@ export default function SignupPage() {
       <AuthNav />
       <main className="container mx-auto p-4" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
         <h1 className="text-2xl font-bold mb-4">Sign Up</h1>
-        <form className="max-w-md mx-auto p-6 rounded shadow" style={{ background: 'var(--card)', color: 'var(--foreground)' }} onSubmit={handleSubmit}>
+        <form className="max-w-md mx-auto p-6 rounded shadow" style={{ background: 'var(--card)', color: 'var(--foreground)', border: '1px solid var(--border)' }} onSubmit={handleSubmit}>
           <label className="block mb-2 font-semibold">Email</label>
           <input
             type="email"

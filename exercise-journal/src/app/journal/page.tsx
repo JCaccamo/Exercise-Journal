@@ -57,7 +57,7 @@ export default function JournalPage() {
                   <div
                     key={workout.id}
                     className={`rounded p-4 mb-4 transition-all duration-200 cursor-pointer shadow-md ${isExpanded ? 'shadow-lg' : 'hover:shadow-lg'} max-w-xl`}
-                    style={{ background: 'var(--card)', color: 'var(--foreground)' }}
+                    style={{ background: 'var(--card)', color: 'var(--foreground)', border: '1px solid var(--border)' }}
                     onClick={() => setExpandedWorkoutId(isExpanded ? null : workout.id)}
                   >
                     <div className="flex justify-between items-center mb-2">
@@ -124,10 +124,10 @@ export default function JournalPage() {
                       <>
                         {workout.exercises.map((exercise: any, exerciseIdx: number) => (
                           <div key={exercise.id} className="mb-2">
-                            <div className="font-medium">{exercise.name}</div>
+                            <div className="font-medium" style={{ color: 'var(--foreground)' }}>{exercise.name}</div>
                             <ul className="ml-4 list-disc">
                               {exercise.sets.map((set: any, idx: number) => (
-                                <li key={set.id}>
+                                <li key={set.id} style={{ color: 'var(--foreground)' }}>
                                   Set {idx + 1}: {set.reps} reps @ {set.weight} lbs
                                 </li>
                               ))}
@@ -135,46 +135,46 @@ export default function JournalPage() {
                           </div>
                         ))}
                         {editingWorkoutId === workout.id && editFormData && (
-                                  <form
-                                    className="mt-4 p-4 rounded shadow-md"
-                                    style={{ background: 'var(--card)', color: 'var(--foreground)' }}
-                                    onClick={e => e.stopPropagation()}
-                                    onSubmit={async e => {
-                                      e.preventDefault();
-                                      setError(null);
-                                      try {
-                                        const res = await fetch("/api/journal", {
-                                          method: "PUT",
-                                          headers: { "Content-Type": "application/json" },
-                                          body: JSON.stringify({
-                                            id: editFormData.id,
-                                            date: editFormData.date,
-                                            exercises: editFormData.exercises,
-                                          }),
-                                        });
-                                        if (!res.ok) {
-                                          const err = await res.json();
-                                          setError(err.error || "Failed to update workout");
-                                          return;
-                                        }
-                                        // Refresh workouts list
-                                        setLoadingWorkouts(true);
-                                        fetch("/api/journal")
-                                          .then(res => res.json())
-                                          .then(data => {
-                                            if (data.error) setError(data.error);
-                                            else setWorkouts(data);
-                                          })
-                                          .catch(() => setError("Failed to load workouts"))
-                                          .finally(() => setLoadingWorkouts(false));
-                                        setEditingWorkoutId(null);
-                                      } catch (err) {
-                                        setError("Failed to update workout");
-                                      }
-                                    }}
-                                  >
+                          <form
+                            className="mt-4 p-4 rounded shadow-inner border border-[var(--border)]"
+                            style={{ background: 'var(--card-inset)', color: 'var(--foreground)', boxShadow: 'inset 0 2px 8px 0 rgba(0,0,0,0.08)' }}
+                            onClick={e => e.stopPropagation()}
+                            onSubmit={async e => {
+                              e.preventDefault();
+                              setError(null);
+                              try {
+                                const res = await fetch("/api/journal", {
+                                  method: "PUT",
+                                  headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify({
+                                    id: editFormData.id,
+                                    date: editFormData.date,
+                                    exercises: editFormData.exercises,
+                                  }),
+                                });
+                                if (!res.ok) {
+                                  const err = await res.json();
+                                  setError(err.error || "Failed to update workout");
+                                  return;
+                                }
+                                // Refresh workouts list
+                                setLoadingWorkouts(true);
+                                fetch("/api/journal")
+                                  .then(res => res.json())
+                                  .then(data => {
+                                    if (data.error) setError(data.error);
+                                    else setWorkouts(data);
+                                  })
+                                  .catch(() => setError("Failed to load workouts"))
+                                  .finally(() => setLoadingWorkouts(false));
+                                setEditingWorkoutId(null);
+                              } catch (err) {
+                                setError("Failed to update workout");
+                              }
+                            }}
+                          >
                             <h2 className="font-bold mb-2">Edit Workout</h2>
-                            <label className="block mb-2">
+                            <label className="block mb-2" style={{ color: 'var(--foreground)' }}>
                               Date:
                               <input
                                 type="date"
@@ -186,7 +186,7 @@ export default function JournalPage() {
                             </label>
                             {editFormData.exercises.map((exercise: any, exerciseIdx: number) => (
                               <div key={exercise.id} className="mb-4">
-                                <label className="block font-medium mb-1">
+                                <label className="block font-medium mb-1" style={{ color: 'var(--foreground)' }}>
                                   Exercise Name:
                                   <input
                                     type="text"
@@ -202,7 +202,7 @@ export default function JournalPage() {
                                 </label>
                                 {exercise.sets.map((set: any, setIdx: number) => (
                                   <div key={set.id} className="flex gap-2 mb-1">
-                                    <span>Set {setIdx + 1}:</span>
+                                    <span style={{ color: 'var(--foreground)' }}>Set {setIdx + 1}:</span>
                                     <input
                                       type="number"
                                       className="border rounded px-2 py-1 w-16"

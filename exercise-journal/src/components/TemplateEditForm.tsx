@@ -55,7 +55,7 @@ export default function TemplateEditForm({ template, onCancel }: { template: any
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded p-4 mb-4 shadow" style={{ background: 'var(--card)', color: 'var(--foreground)' }}>
+    <form onSubmit={handleSubmit} className="space-y-4 rounded p-4 mt-2 mb-2 shadow-inner border border-[var(--border)]" style={{ background: 'var(--card-inset)', color: 'var(--foreground)', boxShadow: 'inset 0 2px 8px 0 rgba(0,0,0,0.08)' }}>
       <div>
         <label className="block font-medium">Template Name</label>
         <input
