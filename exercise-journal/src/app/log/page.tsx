@@ -127,7 +127,7 @@ export default function LogExercisePage() {
             <label className="block font-semibold">Workout Date</label>
             <input
               type="date"
-              className="border p-2 rounded w-full"
+              className="border p-2 rounded max-w-xs w-full"
               value={date}
               onChange={e => setDate(e.target.value)}
               required

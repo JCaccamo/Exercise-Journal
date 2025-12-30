@@ -9,36 +9,37 @@ export default function AuthNav() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <nav className="bg-gray-800 p-4 mb-6">
+    <nav className="px-8 py-4 mb-6" style={{ background: 'var(--primary)' }}>
       <div className="flex justify-between items-center">
-        <ul className="flex space-x-4">
+        <ul className="flex space-x-8">
           <li>
-            <Link href="/" className="text-white hover:text-gray-300 font-semibold">Home</Link>
+            <Link href="/" className="font-semibold" style={{ color: 'var(--foreground)' }}>Home</Link>
           </li>
           {session && (
             <>
               <li>
-                <Link href="/log" className="text-white hover:text-gray-300 font-semibold">Log Workout</Link>
+                <Link href="/log" className="font-semibold" style={{ color: 'var(--foreground)' }}>Log Workout</Link>
               </li>
               <li>
-                <Link href="/journal" className="text-white hover:text-gray-300 font-semibold">Journal</Link>
+                <Link href="/journal" className="font-semibold" style={{ color: 'var(--foreground)' }}>Journal</Link>
               </li>
               <li>
-                <Link href="/templates" className="text-white hover:text-gray-300 font-semibold">Templates</Link>
+                <Link href="/templates" className="font-semibold" style={{ color: 'var(--foreground)' }}>Templates</Link>
               </li>
               <li>
-                <Link href="/account" className="text-white hover:text-gray-300 font-semibold">Account</Link>
+                <Link href="/account" className="font-semibold" style={{ color: 'var(--foreground)' }}>Account</Link>
               </li>
             </>
           )}
           <li>
-            <Link href="/about" className="text-white hover:text-gray-300 font-semibold">About</Link>
+            <Link href="/about" className="font-semibold" style={{ color: 'var(--foreground)' }}>About</Link>
           </li>
         </ul>
         <div className="flex space-x-2 items-center">
           <button
             onClick={toggleTheme}
-            className="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-600 font-semibold"
+            className="px-3 py-1 rounded font-semibold mr-4"
+            style={{ background: 'var(--primary-hover)', color: 'var(--foreground)' }}
             aria-label="Toggle theme"
           >
             {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
@@ -46,14 +47,36 @@ export default function AuthNav() {
           {!session ? (
             <>
               <Link href="/signup">
-                <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 font-semibold">Sign Up</button>
+                <button
+                  className="px-3 py-1 rounded font-semibold"
+                  style={{ background: 'var(--primary)', color: 'var(--foreground)' }}
+                  onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
+                  onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
+                >
+                  Sign Up
+                </button>
               </Link>
               <Link href="/login">
-                <button className="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-600 font-semibold">Log In</button>
+                <button
+                  className="px-3 py-1 rounded font-semibold"
+                  style={{ background: 'var(--primary)', color: 'var(--foreground)' }}
+                  onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
+                  onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
+                >
+                  Log In
+                </button>
               </Link>
             </>
           ) : (
-            <button onClick={() => signOut({ callbackUrl: "/" })} className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 font-semibold">Log Out</button>
+            <button
+              onClick={() => signOut({ callbackUrl: "/" })}
+              className="px-3 py-1 rounded font-semibold"
+              style={{ background: 'var(--danger)', color: '#fff' }}
+              onMouseOver={e => (e.currentTarget.style.background = 'var(--danger-hover)')}
+              onMouseOut={e => (e.currentTarget.style.background = 'var(--danger)')}
+            >
+              Log Out
+            </button>
           )}
         </div>
       </div>

@@ -54,7 +54,15 @@ export default function LoginPage() {
             onChange={e => setPassword(e.target.value)}
             required
           />
-          <button type="submit" className="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800 font-semibold w-full">Log In</button>
+          <button
+            type="submit"
+            className="text-white px-4 py-2 rounded font-semibold w-full"
+            style={{ background: 'var(--primary)' }}
+            onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
+            onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
+          >
+            Log In
+          </button>
           {error && <p className="text-red-600 mt-4">{error}</p>}
           {success && <p className="text-green-600 mt-4">{success}</p>}
         </form>

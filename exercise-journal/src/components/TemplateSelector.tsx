@@ -48,7 +48,7 @@ export default function TemplateSelector({ onSelect, onEdit }: { onSelect: (tpl:
     <div className="mb-4">
       <label className="block font-semibold mb-2">Use a Template</label>
       <div className="flex gap-2 items-center">
-        <select value={selectedId} onChange={handleSelect} className="border rounded px-2 py-1">
+        <select value={selectedId} onChange={handleSelect} className="border rounded px-2 py-1 max-w-xs w-full">
           <option value="" className="text-gray-900">Select a template...</option>
           {templates.map(tpl => (
             <option key={tpl.id} value={tpl.id} className="text-gray-900">{tpl.name}</option>

@@ -55,7 +55,15 @@ export default function SignupPage() {
             onChange={e => setPassword(e.target.value)}
             required
           />
-          <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 font-semibold w-full">Sign Up</button>
+          <button
+            type="submit"
+            className="text-white px-4 py-2 rounded font-semibold w-full"
+            style={{ background: 'var(--primary)' }}
+            onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
+            onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
+          >
+            Sign Up
+          </button>
           {error && <p className="text-red-600 mt-4">{error}</p>}
           {success && <p className="text-green-600 mt-4">{success}</p>}
         </form>
