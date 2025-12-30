@@ -45,13 +45,18 @@ export default function TemplateSelector({ onSelect, onEdit }: { onSelect: (tpl:
   if (!templates.length) return <div>No templates found.</div>;
 
   return (
-    <div className="mb-4">
+    <div className="mb-4 py-4">
       <label className="block font-semibold mb-2">Use a Template</label>
       <div className="flex gap-2 items-center">
-        <select value={selectedId} onChange={handleSelect} className="border rounded px-2 py-1 max-w-xs w-full">
-          <option value="" className="text-gray-900">Select a template...</option>
+        <select
+          value={selectedId}
+          onChange={handleSelect}
+          className="border rounded px-2 py-1 max-w-xs w-full"
+          style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
+        >
+          <option value="" style={{ color: 'var(--foreground)' }}>Select a template...</option>
           {templates.map(tpl => (
-            <option key={tpl.id} value={tpl.id} className="text-gray-900">{tpl.name}</option>
+            <option key={tpl.id} value={tpl.id} style={{ color: 'var(--foreground)' }}>{tpl.name}</option>
           ))}
         </select>
       </div>

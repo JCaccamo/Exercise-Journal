@@ -14,7 +14,9 @@ export default function LogExercisePage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const [date, setDate] = React.useState<string>("");
-  const [exercises, setExercises] = React.useState<ExerciseType[]>([]);
+  const [exercises, setExercises] = React.useState<ExerciseType[]>([
+    { name: "", sets: [{ reps: 0, weight: 0 }] }
+  ]);
   const [loading, setLoading] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -94,13 +96,13 @@ export default function LogExercisePage() {
   return (
     <>
       <AuthNav />
-      <main className="container mx-auto p-4">
+      <main className="container mx-auto p-4" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
         <h1 className="text-2xl font-bold mb-4">Log Workout</h1>
         <p>Here you can log a new workout entry.</p>
         <TemplateSelector
           onSelect={tpl => {
             if (!tpl) {
-              setExercises([]);
+              setExercises([{ name: '', sets: [{ reps: 0, weight: 0 }] }]);
               return;
             }
             // Fill exercises from template
@@ -128,6 +130,7 @@ export default function LogExercisePage() {
             <input
               type="date"
               className="border p-2 rounded max-w-xs w-full"
+              style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               value={date}
               onChange={e => setDate(e.target.value)}
               required
@@ -135,19 +138,23 @@ export default function LogExercisePage() {
           </div>
           <div>
             <label className="block font-semibold mb-2">Exercises</label>
-            <div className="text-gray-900">
+            <div
+              className="grid grid-cols-1 md:grid-cols-3 gap-4"
+              style={{ color: 'var(--foreground)' }}
+            >
               {exercises.map((exercise, exIdx) => (
-                <div key={exIdx} className="border p-4 mb-4 rounded bg-gray-50">
+                <div key={exIdx} className="p-4 rounded shadow flex flex-col" style={{ background: 'var(--card)' }}>
                   <div className="flex items-center mb-2">
                     <input
                       type="text"
                       placeholder="Exercise name"
                       className="border p-2 rounded flex-1"
+                      style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
                       value={exercise.name}
                       onChange={e => updateExercise(exIdx, "name", e.target.value)}
                       required
                     />
-                    <button type="button" className="ml-2 text-red-500" onClick={() => removeExercise(exIdx)}>
+                    <button type="button" className="ml-2 text-white px-2 rounded" style={{ background: 'var(--danger)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--danger-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--danger)')} onClick={() => removeExercise(exIdx)}>
                       Remove
                     </button>
                   </div>
@@ -155,13 +162,14 @@ export default function LogExercisePage() {
                     <label className="font-semibold">Sets</label>
                     {exercise.sets.map((set, setIdx) => (
                       <div key={setIdx} className="mb-2">
-                        <div className="text-xs text-gray-500 mb-1">Set {setIdx + 1}</div>
+                        <div className="text-xs mb-1" style={{ color: 'var(--foreground)' }}>Set {setIdx + 1}</div>
                         <div className="flex items-center gap-2">
                           <input
                             type="number"
                             min={0}
                             placeholder="Reps"
                             className="border p-1 rounded w-20"
+                            style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
                             value={set.reps == null || set.reps === 0 ? "" : set.reps}
                             onChange={e => updateSet(exIdx, setIdx, "reps", Number(e.target.value))}
                             required
@@ -172,38 +180,40 @@ export default function LogExercisePage() {
                             step={0.1}
                             placeholder="Weight"
                             className="border p-1 rounded w-24"
+                            style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
                             value={set.weight == null || set.weight === 0 ? "" : set.weight}
                             onChange={e => updateSet(exIdx, setIdx, "weight", Number(e.target.value))}
                             required
                           />
-                          <button type="button" className="text-red-500" onClick={() => removeSet(exIdx, setIdx)}>
+                          <button type="button" className="text-white px-2 rounded" style={{ background: 'var(--danger)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--danger-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--danger)')} onClick={() => removeSet(exIdx, setIdx)}>
                             Remove
                           </button>
                         </div>
                       </div>
                     ))}
                     <div>
-                      <button type="button" className="text-blue-500 mt-1" onClick={() => addSet(exIdx)}>
+                      <button type="button" className="text-white px-3 py-1 rounded mt-1" style={{ background: 'var(--primary)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')} onClick={() => addSet(exIdx)}>
                         Add Set
                       </button>
                     </div>
                   </div>
                 </div>
               ))}
-              <button type="button" className="text-blue-500" onClick={addExercise}>
-                Add Exercise
-              </button>
             </div>
+            <button type="button" className="text-white mt-2 px-3 py-1 rounded" style={{ background: 'var(--primary)', marginTop: '1rem' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')} onClick={addExercise}>+ Add Exercise</button>
           </div>
           <button
             type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+            className="text-white px-4 py-2 rounded font-semibold"
+            style={{ background: 'var(--primary)' }}
+            onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
+            onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
             disabled={loading}
           >
             {loading ? "Logging..." : "Log Workout"}
           </button>
-          {success && <div className="text-green-600">Workout logged!</div>}
-          {error && <div className="text-red-600">{error}</div>}
+          {success && <div style={{ color: 'var(--secondary)' }}>Workout logged!</div>}
+          {error && <div style={{ color: 'var(--danger)' }}>{error}</div>}
         </form>
       </main>
     </>

@@ -33,22 +33,24 @@ export default function LoginPage() {
   return (
     <>
       <AuthNav />
-      <main className="container mx-auto p-4">
+      <main className="container mx-auto p-4" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
         <h1 className="text-2xl font-bold mb-4">Log In</h1>
-        <form className="max-w-md mx-auto bg-white p-6 rounded shadow" onSubmit={handleSubmit}>
-          <label className="block mb-2 font-semibold text-gray-900">Email</label>
+        <form className="max-w-md mx-auto p-6 rounded shadow" style={{ background: 'var(--card)', color: 'var(--foreground)' }} onSubmit={handleSubmit}>
+          <label className="block mb-2 font-semibold">Email</label>
           <input
             type="email"
-            className="w-full mb-4 p-2 border rounded text-gray-900"
+            className="w-full mb-4 p-2 border rounded"
+            style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
             placeholder="Enter your email"
             value={email}
             onChange={e => setEmail(e.target.value)}
             required
           />
-          <label className="block mb-2 font-semibold text-gray-900">Password</label>
+          <label className="block mb-2 font-semibold">Password</label>
           <input
             type="password"
-            className="w-full mb-4 p-2 border rounded text-gray-900"
+            className="w-full mb-4 p-2 border rounded"
+            style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
             placeholder="Enter your password"
             value={password}
             onChange={e => setPassword(e.target.value)}
@@ -63,8 +65,8 @@ export default function LoginPage() {
           >
             Log In
           </button>
-          {error && <p className="text-red-600 mt-4">{error}</p>}
-          {success && <p className="text-green-600 mt-4">{success}</p>}
+          {error && <p style={{ color: 'var(--danger)' }} className="mt-4">{error}</p>}
+          {success && <p style={{ color: 'var(--secondary)' }} className="mt-4">{success}</p>}
         </form>
       </main>
     </>

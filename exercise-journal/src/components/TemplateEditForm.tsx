@@ -55,11 +55,12 @@ export default function TemplateEditForm({ template, onCancel }: { template: any
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 border rounded p-4 mb-4 bg-gray-50 text-gray-900">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded p-4 mb-4 shadow" style={{ background: 'var(--card)', color: 'var(--foreground)' }}>
       <div>
         <label className="block font-medium">Template Name</label>
         <input
           className="border rounded px-2 py-1 w-full"
+          style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -71,6 +72,7 @@ export default function TemplateEditForm({ template, onCancel }: { template: any
           <div key={idx} className="flex gap-2 mb-2 items-center">
             <input
               className="border rounded px-2 py-1 flex-1"
+              style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               placeholder="Exercise name"
               value={ex.name}
               onChange={(e) => handleExerciseChange(idx, 'name', e.target.value)}
@@ -79,6 +81,7 @@ export default function TemplateEditForm({ template, onCancel }: { template: any
             <input
               type="number"
               className="border rounded px-2 py-1 w-16"
+              style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               placeholder="sets"
               value={ex.sets}
               min={1}
@@ -87,6 +90,7 @@ export default function TemplateEditForm({ template, onCancel }: { template: any
             <input
               type="number"
               className="border rounded px-2 py-1 w-16"
+              style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               placeholder="reps"
               value={ex.reps}
               min={1}
@@ -95,24 +99,25 @@ export default function TemplateEditForm({ template, onCancel }: { template: any
             <input
               type="number"
               className="border rounded px-2 py-1 w-24"
+              style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               placeholder="weight"
               value={ex.weight}
               min={0}
               onChange={(e) => handleExerciseChange(idx, 'weight', e.target.value)}
             />
             {exercises.length > 1 && (
-              <button type="button" onClick={() => removeExercise(idx)} className="text-red-500">✕</button>
+              <button type="button" onClick={() => removeExercise(idx)} className="text-white px-2 rounded" style={{ background: 'var(--danger)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--danger-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--danger)')}>✕</button>
             )}
           </div>
         ))}
-        <button type="button" onClick={addExercise} className="text-blue-600 mt-2">+ Add Exercise</button>
+        <button type="button" onClick={addExercise} className="text-white mt-2 px-3 py-1 rounded" style={{ background: 'var(--primary)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}>+ Add Exercise</button>
       </div>
-      {error && <div className="text-red-600">{error}</div>}
+      {error && <div style={{ color: 'var(--danger)' }}>{error}</div>}
       <div className="flex gap-2">
-        <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded" disabled={loading}>
+        <button type="submit" className="text-white px-4 py-2 rounded font-semibold" style={{ background: 'var(--primary)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')} disabled={loading}>
           {loading ? 'Saving...' : 'Save Changes'}
         </button>
-        <button type="button" onClick={onCancel} className="bg-gray-400 text-white px-4 py-2 rounded">Cancel</button>
+        <button type="button" onClick={onCancel} className="text-white px-4 py-2 rounded font-semibold" style={{ background: 'var(--border)', color: 'var(--foreground)' }}>Cancel</button>
       </div>
     </form>
   );

@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
   --primary: #0085ff;
   --primary-hover: #006ac2;
   --secondary: #00ba34;
@@ -10,13 +10,13 @@
   --accent: #f98600;
   --danger: #e92c2c;
   --danger-hover: #a11a1a;
-  --border: #e5e7eb;
-  --card: #f8fafc;
+  --border: #b3b3b3;
+  --card: #e5e5e5;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #000000;
+  --foreground: #ffffff;
   --primary: #168fff;
   --primary-hover: #4bb2ff;
   --secondary: #17c849;
@@ -24,8 +24,8 @@
   --accent: #ff9f2d;
   --danger: #f74141;
   --danger-hover: #ff7a7a;
-  --border: #334155;
-  --card: #1e293b;
+  --border: #4c4c4c;
+  --card: #1a1a1a;
 }
 
 body {

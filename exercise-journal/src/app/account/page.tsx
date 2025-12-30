@@ -77,17 +77,28 @@ export default function AccountPage() {
   return (
     <>
       <AuthNav />
-      <main className="container mx-auto p-4 max-w-md">
+      <main
+        className="container mx-auto p-4 max-w-md"
+        style={{ background: 'var(--background)', color: 'var(--foreground)' }}
+      >
         <h1 className="text-2xl font-bold mb-4">Account</h1>
-        <div className="mb-4 p-3 bg-yellow-100 text-yellow-800 rounded text-sm">
+        <div
+          className="mb-4 p-3 rounded text-sm"
+          style={{ background: 'var(--accent)', color: 'var(--foreground)' }}
+        >
           For your security, you will be required to log in again after updating your email and/or password.
         </div>
-        <form onSubmit={handleUpdate} className="space-y-4 bg-white p-4 rounded shadow text-gray-900">
+        <form
+          onSubmit={handleUpdate}
+          className="space-y-4 p-4 rounded shadow"
+          style={{ background: 'var(--card)', color: 'var(--foreground)' }}
+        >
           <div>
             <label className="block mb-1 font-medium">Email</label>
             <input
               type="email"
               className="w-full border rounded px-2 py-1"
+              style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               value={email}
               onChange={e => setEmail(e.target.value)}
               required
@@ -98,6 +109,7 @@ export default function AccountPage() {
             <input
               type="password"
               className="w-full border rounded px-2 py-1"
+              style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="Leave blank to keep current password"
@@ -105,21 +117,27 @@ export default function AccountPage() {
           </div>
           <button
             type="submit"
-            className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600"
+            className="w-full text-white py-2 rounded font-semibold"
+            style={{ background: 'var(--primary)' }}
+            onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
+            onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
             disabled={loading}
           >
             Update
           </button>
         </form>
         <button
-          className="w-full mt-4 bg-red-500 text-white py-2 rounded hover:bg-red-600"
+          className="w-full mt-4 text-white py-2 rounded font-semibold"
+          style={{ background: 'var(--danger)' }}
+          onMouseOver={e => (e.currentTarget.style.background = 'var(--danger-hover)')}
+          onMouseOut={e => (e.currentTarget.style.background = 'var(--danger)')}
           onClick={handleDelete}
           disabled={loading}
         >
           Delete Account
         </button>
-        {message && <div className="mt-4 text-green-600">{message}</div>}
-        {error && <div className="mt-4 text-red-600">{error}</div>}
+        {message && <div className="mt-4" style={{ color: 'var(--secondary)' }}>{message}</div>}
+        {error && <div className="mt-4" style={{ color: 'var(--danger)' }}>{error}</div>}
       </main>
     </>
   );

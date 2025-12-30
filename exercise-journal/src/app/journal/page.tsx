@@ -39,13 +39,13 @@ export default function JournalPage() {
   return (
     <>
       <AuthNav />
-      <main className="container mx-auto p-4">
+      <main className="container mx-auto p-4" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
         <h1 className="text-2xl font-bold mb-4">Journal</h1>
         <p>Here you can view past workout entries.</p>
         {loadingWorkouts ? (
           <div>Loading workouts...</div>
         ) : error ? (
-          <div className="text-red-600">{error}</div>
+          <div style={{ color: 'var(--danger)' }}>{error}</div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-6">
             {workouts.length === 0 ? (
@@ -56,7 +56,8 @@ export default function JournalPage() {
                 return (
                   <div
                     key={workout.id}
-                    className={`rounded p-4 bg-white text-black mb-4 transition-all duration-200 cursor-pointer shadow-md ${isExpanded ? 'shadow-lg' : 'hover:shadow-lg'} max-w-xl`}
+                    className={`rounded p-4 mb-4 transition-all duration-200 cursor-pointer shadow-md ${isExpanded ? 'shadow-lg' : 'hover:shadow-lg'} max-w-xl`}
+                    style={{ background: 'var(--card)', color: 'var(--foreground)' }}
                     onClick={() => setExpandedWorkoutId(isExpanded ? null : workout.id)}
                   >
                     <div className="flex justify-between items-center mb-2">
@@ -70,7 +71,10 @@ export default function JournalPage() {
                       {isExpanded && (
                         <div className="flex gap-2" onClick={e => e.stopPropagation()}>
                           <button
-                            className="px-2 py-1 text-sm bg-blue-500 text-white rounded hover:bg-blue-600"
+                            className="px-2 py-1 text-sm text-white rounded font-semibold"
+                            style={{ background: 'var(--primary)' }}
+                            onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')}
+                            onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}
                             onClick={() => {
                               setEditingWorkoutId(workout.id);
                               setEditFormData(JSON.parse(JSON.stringify(workout)));
@@ -79,7 +83,10 @@ export default function JournalPage() {
                             Edit
                           </button>
                           <button
-                            className="px-2 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+                            className="px-2 py-1 text-sm text-white rounded font-semibold"
+                            style={{ background: 'var(--danger)' }}
+                            onMouseOver={e => (e.currentTarget.style.background = 'var(--danger-hover)')}
+                            onMouseOut={e => (e.currentTarget.style.background = 'var(--danger)')}
                             onClick={async () => {
                               if (!window.confirm("Are you sure you want to delete this workout?")) return;
                               setError(null);
@@ -129,7 +136,8 @@ export default function JournalPage() {
                         ))}
                         {editingWorkoutId === workout.id && editFormData && (
                                   <form
-                                    className="mt-4 p-4 rounded bg-white text-black shadow-md"
+                                    className="mt-4 p-4 rounded shadow-md"
+                                    style={{ background: 'var(--card)', color: 'var(--foreground)' }}
                                     onClick={e => e.stopPropagation()}
                                     onSubmit={async e => {
                                       e.preventDefault();
@@ -171,6 +179,7 @@ export default function JournalPage() {
                               <input
                                 type="date"
                                 className="ml-2 border rounded px-2 py-1"
+                                style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
                                 value={editFormData.date.slice(0, 10)}
                                 onChange={e => setEditFormData({ ...editFormData, date: e.target.value })}
                               />
@@ -182,6 +191,7 @@ export default function JournalPage() {
                                   <input
                                     type="text"
                                     className="ml-2 border rounded px-2 py-1"
+                                    style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
                                     value={exercise.name}
                                     onChange={e => {
                                       const newExercises = [...editFormData.exercises];
@@ -196,6 +206,7 @@ export default function JournalPage() {
                                     <input
                                       type="number"
                                       className="border rounded px-2 py-1 w-16"
+                                      style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
                                       value={set.reps}
                                       min={1}
                                       onChange={e => {
@@ -208,6 +219,7 @@ export default function JournalPage() {
                                     <input
                                       type="number"
                                       className="border rounded px-2 py-1 w-20"
+                                      style={{ background: 'var(--background)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
                                       value={set.weight}
                                       min={0}
                                       onChange={e => {
@@ -222,8 +234,8 @@ export default function JournalPage() {
                               </div>
                             ))}
                             <div className="flex gap-2 mt-2">
-                              <button type="submit" className="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600">Save</button>
-                              <button type="button" className="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400" onClick={() => setEditingWorkoutId(null)}>Cancel</button>
+                              <button type="submit" className="px-3 py-1 text-white rounded font-semibold" style={{ background: 'var(--primary)' }} onMouseOver={e => (e.currentTarget.style.background = 'var(--primary-hover)')} onMouseOut={e => (e.currentTarget.style.background = 'var(--primary)')}>Save</button>
+                              <button type="button" className="px-3 py-1 rounded font-semibold" style={{ background: 'var(--border)', color: 'var(--foreground)' }} onClick={() => setEditingWorkoutId(null)}>Cancel</button>
                             </div>
                           </form>
                         )}
