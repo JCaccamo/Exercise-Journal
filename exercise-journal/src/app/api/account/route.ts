@@ -34,9 +34,11 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    // Delete all workouts and related data
+    // Delete all workouts, templates, and related data
     const user = await prisma.user.findUnique({ where: { email: session.user.email } });
     if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+
+    // Delete workouts and related data
     const workouts = await prisma.workout.findMany({ where: { userId: user.id } });
     for (const workout of workouts) {
       const exercises = await prisma.exercise.findMany({ where: { workoutId: workout.id } });
@@ -45,6 +47,15 @@ export async function DELETE(req: Request) {
       await prisma.exercise.deleteMany({ where: { workoutId: workout.id } });
     }
     await prisma.workout.deleteMany({ where: { userId: user.id } });
+
+    // Delete templates and related data
+    const templates = await prisma.template.findMany({ where: { userId: user.id } });
+    for (const template of templates) {
+      await prisma.templateExercise.deleteMany({ where: { templateId: template.id } });
+    }
+    await prisma.template.deleteMany({ where: { userId: user.id } });
+
+    // Delete user
     await prisma.user.delete({ where: { id: user.id } });
     return NextResponse.json({ success: true });
   } catch (e) {
